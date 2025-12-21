@@ -36,7 +36,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const mongoose_1 = __importStar(require("mongoose"));
 const userSchema = new mongoose_1.Schema({
     phone: { type: String, required: true, unique: true },
-    role: { type: String, enum: ["driver", "dispatcher"], default: "driver" }
+    role: { type: String, enum: ['driver', 'dispatcher', 'client'], default: 'client' },
+    name: { type: String },
+    avatarUrl: { type: String },
+    about: { type: String },
+    gender: { type: String, enum: ['male', 'female'] },
 }, {
     timestamps: true
 });

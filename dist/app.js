@@ -6,9 +6,15 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const dotenv_1 = __importDefault(require("dotenv"));
 const auth_routes_1 = __importDefault(require("./modules/auth/auth.routes"));
+const order_routes_1 = __importDefault(require("./modules/orders/order.routes"));
+const profile_routes_1 = __importDefault(require("./modules/profile/profile.routes"));
 dotenv_1.default.config();
 const app = (0, express_1.default)();
 app.use(express_1.default.json());
 //Routes
 app.use('/auth', auth_routes_1.default);
+app.use('/orders', order_routes_1.default);
+app.use('/profile', profile_routes_1.default);
+// Static
+app.use('/uploads', express_1.default.static('uploads'));
 exports.default = app;
