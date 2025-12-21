@@ -6,8 +6,10 @@ import { generateToken } from '../../utils/generateToken'
 const tempCodes: Record<string, string> = {}
 
 export function sendCode(req: Request, res: Response): Response<any, Record<string, any>> {
+  if (!req.body) return res.status(401).json({ msg: 'Request body required' })
+
   const { phone } = req.body
-  const code = generateCode()
+  const code = '1111' // generateCode()
 
   tempCodes[phone] = code
 
@@ -16,7 +18,9 @@ export function sendCode(req: Request, res: Response): Response<any, Record<stri
   return res.json({ status: 'success' })
 }
 
-export async function verifyCode(req: Request, res: Response) {
+export async function verifyCode(req: Request, res: Response): Promise<Response<any, Record<string, any>>> {
+  if (!req.body) return res.status(401).json({ msg: 'Request body required' })
+
   const { phone, code } = req.body
 
   if (tempCodes[phone] !== code) {
@@ -28,6 +32,8 @@ export async function verifyCode(req: Request, res: Response) {
   if (!user) user = await User.create({ phone })
 
   const token = generateToken(user._id.toString())
+
+  delete tempCodes[phone]
 
   return res.json({ token, user })
 }
